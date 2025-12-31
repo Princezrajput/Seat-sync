@@ -1,0 +1,21 @@
+const JWTstrategy = require('passport-jwt').Strategy;
+const ExtractJWT = require('passport-jwt').ExtractJwt;
+const passport = require('passport');
+
+
+
+passport.use(new JWTstrategy({
+    secretOrKey: 'top_secret',
+    jwtFromRequest: ExtractJWT.fromUrlQueryParameter('secret_token')
+}, async (token, done) => {
+    try {
+        if (!token || !token.user) {
+            return done(null, false, { message: 'Invalid token' });
+        }
+        return done(null, token.user);
+    } catch (error) {
+        return done(error, false);
+    }
+}));
+
+
